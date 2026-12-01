@@ -1,0 +1,13 @@
+{
+  "name": "lumen",
+  "version": "1.0.0",
+  "description": "A progressive CPU path tracer that runs in a browser tab, with zero dependencies",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "serve": "python3 -m http.server 8080"
+  },
+  "keywords": ["path-tracing", "renderer", "bvh", "monte-carlo", "web-workers"],
+  "license": "MIT",
+  "author": "Omer Almasharraf"
+}

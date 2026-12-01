@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>lumen · a path tracer in a browser tab</title>
+<link rel="stylesheet" href="src/style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>lumen</h1>
+      <p>a progressive path tracer written from scratch: BVH, importance sampling, Russian roulette</p>
+    </div>
+    <div class="actions">
+      <button id="toggle" class="primary" type="button">Pause</button>
+      <button id="restart" type="button">Restart</button>
+      <button id="save" type="button">Save PNG</button>
+    </div>
+  </header>
+
+  <main>
+    <figure class="stage">
+      <canvas id="film"></canvas>
+      <div class="progress"><span id="progress"></span></div>
+      <figcaption id="stats">ready</figcaption>
+    </figure>
+
+    <aside class="controls">
+      <label>Scene <select id="scene"></select></label>
+      <label>Resolution
+        <select id="resolution">
+          <option value="320x240">320 x 240</option>
+          <option value="480x360" selected>480 x 360</option>
+          <option value="640x480">640 x 480</option>
+        </select>
+      </label>
+      <label>Samples
+        <select id="quality">
+          <option value="0" selected>keep going</option>
+          <option value="64">64</option>
+          <option value="256">256</option>
+          <option value="1024">1024</option>
+        </select>
+      </label>
+      <p class="note">
+        Every pixel is a path: the camera ray bounces through the scene until it
+        hits a light or escapes to the sky, losing a little energy at each
+        surface. Noise falls as <code>1/sqrt(samples)</code>, so the image keeps
+        sharpening the longer you leave it.
+      </p>
+    </aside>
+  </main>
+
+  <script>
+  // Surface any startup failure in the caption instead of failing silently.
+  const show = (msg) => {
+    const el = document.getElementById('stats');
+    if (el) el.textContent = 'error: ' + msg;
+  };
+  window.addEventListener('error', (e) => show(e.message));
+  window.addEventListener('unhandledrejection', (e) => show(String(e.reason)));
+</script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
